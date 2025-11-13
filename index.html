@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Etravo Fragrance — European Essence</title>
+  <meta name="description" content="Etravo Fragrance — premium fragrance oils from Europe, trusted in the Emirates." />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --card:#0f0f10;
+      --gold:#C9A84F;
+      --muted:#bfbfbf;
+      --glass: rgba(255,255,255,0.03);
+      --maxw:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--bg);color:#fff;font-family:Cairo, 'Playfair Display', serif; -webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--maxw);margin:0 auto;padding:26px}
+
+    /* floating golden particles (decorative) */
+    .particles{
+      position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+    }
+    .particle{
+      position:absolute;width:6px;height:6px;border-radius:50%;background:linear-gradient(180deg,var(--gold),#e6c88b);opacity:0.9;filter:blur(.3px);
+      animation:floatUp linear infinite;
+    }
+    @keyframes floatUp{
+      0%{transform:translateY(20vh) translateX(0) scale(0.6);opacity:0}
+      10%{opacity:0.9}
+      100%{transform:translateY(-120vh) translateX(50px) scale(1.2);opacity:0}
+    }
+
+    /* Header / Nav */
+    header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg, rgba(11,11,11,0.92), rgba(11,11,11,0.8));backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;max-width:var(--maxw);margin:0 auto}
+    .brand{display:flex;align-items:center;gap:12px;z-index:50}
+    .logo{
+      width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--gold),#e6c88b);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#111;font-family:Playfair Display;font-size:18px;box-shadow:0 6px 18px rgba(201,168,79,0.12)
+    }
+    .brand h1{font-size:18px;margin:0}
+    .tag{font-size:12px;color:var(--muted)}
+
+    .menu{display:flex;gap:14px;align-items:center}
+    .menu a{padding:8px 12px;border-radius:8px;color:var(--muted);font-weight:600;transition:all .18s}
+    .menu a:hover{color:white}
+    .cta{background:var(--gold);color:#111;padding:8px 14px;border-radius:12px;font-weight:700}
+    .lang-toggle{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:6px 10px;border-radius:8px;color:var(--muted);cursor:pointer}
+
+    /* Responsive menu button */
+    .burger{display:none;width:44px;height:44px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);align-items:center;justify-content:center;cursor:pointer}
+    .burger span{display:block;width:18px;height:2px;background:#fff;margin:3px 0}
+
+    /* Hero */
+    .hero{position:relative;padding:88px 18px 64px;min-height:78vh;display:flex;align-items:center;z-index:10}
+    .hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=1800&auto=format&fit=crop&ixlib=rb-4.0.3&s=');background-size:cover;background-position:center;filter:brightness(.18) contrast(1.05);z-index:-1}
+    .hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:24px}
+    .hero-left h2{font-family:Playfair Display, serif;font-size:36px;line-height:1.05;color:var(--gold);margin-bottom:12px}
+    .hero-left p.lead{color:var(--muted);margin-bottom:16px;font-size:16px;max-width:52ch}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 30px rgba(2,2,2,0.5)}
+
+    .hero-right img{width:100%;height:420px;object-fit:cover;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,0.6)}
+
+    /* Sections */
+    section.content{padding:64px 18px}
+    .section{max-width:var(--maxw);margin:0 auto;padding:56px 18px;background:transparent;position:relative;z-index:10}
+    .section h3{color:var(--gold);font-size:24px;margin-bottom:12px}
+    .section p{color:var(--muted);font-size:15px}
+
+    /* grid helpers */
+    .grid{display:grid;gap:18px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-2{grid-template-columns:1fr 420px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* Services & lines list */
+    .list-item{display:flex;gap:12px;align-items:flex-start}
+    .list-item .icon{width:44px;height:44px;border-radius:10px;background:rgba(201,168,79,0.12);display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:700}
+
+    /* Gallery / Carousel */
+    .carousel{position:relative;overflow:hidden;border-radius:12px}
+    .slides{display:flex;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+    .slide{min-width:100%;flex-shrink:0}
+    .slide img{width:100%;height:420px;object-fit:cover;display:block}
+    .carousel .controls{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:8px}
+    .ctrl{width:44px;height:44px;border-radius:10px;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+
+    .dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
+    .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.15);cursor:pointer}
+    .dot.active{background:var(--gold)}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start}
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea,select{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#fff}
+    textarea{min-height:140px}
+    .socials{display:flex;gap:10px;align-items:center}
+    .socials a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.02);color:var(--muted)}
+
+    /* Scroll animations */
+    .reveal{opacity:0;transform:translateY(18px);transition:all .7s cubic-bezier(.2,.9,.2,1)}
+    .reveal.in-view{opacity:1;transform:none}
+
+    footer{padding:28px;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02);margin-top:40px}
+
+    /* Responsive */
+    @media(max-width:1100px){ .hero-inner{grid-template-columns:1fr 360px} .grid-3{grid-template-columns:1fr 1fr} }
+    @media(max-width:880px){ .menu{display:none} .burger{display:flex} .hero-right img{height:300px} .grid-2{grid-template-columns:1fr} .contact-grid{grid-template-columns:1fr} }
+    @media(max-width:520px){ .hero-left h2{font-size:22px} .hero{padding-top:100px} }
+  </style>
+</head>
+<body dir="rtl">
+  <!-- decorative particles -->
+  <div class="particles" aria-hidden="true"></div>
+
+  <!-- Header / Nav -->
+  <header>
+    <div class="nav container" role="navigation" aria-label="Main Navigation">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">EF</div>
+        <div>
+          <h1 style="margin:0;font-size:16px">Etravo Fragrance</h1>
+          <div class="tag" style="font-size:12px">European Essence — Trusted in the Emirates</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px">
+        <nav class="menu" aria-label="Top Links">
+          <a href="#home" data-i18n="nav.home">الرئيسية</a>
+          <a href="#about" data-i18n="nav.about">من نحن</a>
+          <a href="#services" data-i18n="nav.services">خدماتنا</a>
+          <a href="#lines" data-i18n="nav.lines">خطوط الإنتاج</a>
+          <a href="#innovation" data-i18n="nav.innovation">الابتكار</a>
+          <a href="#contact" class="cta" data-i18n="nav.contact">تواصل معنا</a>
+        </nav>
+
+        <button class="lang-toggle" id="langToggle" aria-label="Toggle language">EN</button>
+        <button class="burger" id="burger" aria-label="Open menu" title="فتح القائمة"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="home" class="hero" role="main">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-inner container">
+      <div class="hero-left">
+        <h2 data-i18n="hero.title">نبتكر جوهر العطور من الفكرة إلى الزجاجة</h2>
+        <p class="lead" data-i18n="hero.lead">في Etravo Fragrance، نمزج بين الحرفية الأوروبية والأصالة العربية لنقدّم زيوتًا عطرية تلهم البراندات والمبدعين حول العالم.</p>
+        <div class="hero-actions">
+          <a class="cta" href="#lines" data-i18n="hero.cta">اكتشف روائحنا</a>
+          <a class="hero-card" href="#contact" data-i18n="hero.sample">اطلب عينة</a>
+        </div>
+      </div>
+
+      <div class="hero-right hero-card">
+        <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1f6f6f5a9d2c7f8bd1a2d9d6d5b6e1b9" alt="Perfume lab and bottles">
+        <div style="margin-top:12px;color:var(--muted);font-size:13px">Representing Europe's finest fragrance manufacturers for the Middle East.</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- About -->
+  <section id="about" class="section reveal">
+    <div class="container">
+      <h3 data-i18n="about.title">من نحن</h3>
+      <p data-i18n="about.text">تأسست Etravo Fragrance لتكون الجسر بين الشرق والغرب في عالم العطور. نحن نعمل على تطوير وتوريد الزيوت العطرية عالية الجودة المستخدمة لدى أفضل العلامات التجارية، مستفيدين من شراكاتنا مع مصانع أوروبية مرموقة وخبرة محلية في الخليج.</p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="section reveal">
+    <div class="container">
+      <h3 data-i18n="services.title">خدماتنا</h3>
+      <div class="grid grid-3" style="margin-top:16px">
+        <div class="card list-item">
+          <div class="icon">1</div>
+          <div>
+            <strong data-i18n="services.s1.title">توريد الزيوت العطرية</strong>
+            <div class="muted" data-i18n="services.s1.text">مجموعة واسعة من الزيوت الطبيعية والتركيبية من موردين موثوقين.</div>
+          </div>
+        </div>
+
+        <div class="card list-item">
+          <div class="icon">2</div>
+          <div>
+            <strong data-i18n="services.s2.title">تصميم وتطوير العطور الخاصة</strong>
+            <div class="muted" data-i18n="services.s2.text">خلق تركيبات مميزة لعلامتك التجارية (Private Label).</div>
+          </div>
+        </div>
+
+        <div class="card list-item">
+          <div class="icon">3</div>
+          <div>
+            <strong data-i18n="services.s3.title">الاستشارات العطرية</strong>
+            <div class="muted" data-i18n="services.s3.text">دعم فني لعمليات المطابقة، التركيب والتطوير الصناعي.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lines / Products -->
+  <section id="lines" class="section reveal">
+    <div class="container">
+      <h3 data-i18n="lines.title">خطوط الإنتاج</h3>
+      <p class="muted" data-i18n="lines.intro">من العطور الشرقية الدافئة إلى النفحات الغربية الحديثة — مكونات تناسب كل سوق.</p>
+
+      <div class="grid grid-3" style="margin-top:18px">
+        <div class="card">
+          <strong data-i18n="lines.l1.title">العطور الشرقية</strong>
+          <p class="muted" data-i18n="lines.l1.text">Oriental & Oud Blends — تركيبات عميقة وغنية بالعود والمسك.</p>
+        </div>
+        <div class="card">
+          <strong data-i18n="lines.l2.title">العطور الغربية</strong>
+          <p class="muted" data-i18n="lines.l2.text">Modern French-Inspired Notes — توازن زهري وخشبي عصري.</p>
+        </div>
+        <div class="card">
+          <strong data-i18n="lines.l3.title">عطور المنزل والبخور</strong>
+          <p class="muted" data-i18n="lines.l3.text">روائح منزلية وبخور تقليدي ومركبات للمنزل.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery / Carousel -->
+  <section id="gallery" class="section reveal">
+    <div class="container">
+      <h3 data-i18n="gallery.title">معرض الصور</h3>
+
+      <div class="carousel card" aria-roledescription="carousel" aria-label="Gallery">
+        <div class="slides" id="slides">
+          <div class="slide"><img src="https://images.unsplash.com/photo-1526481280698-8f6f3f9a1b1d?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=6c8f2d3a4a5b6c7d8e9f0a1b2c3d4e5f" alt="Oud raw material"></div>
+          <div class="slide"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=5b3a7a2fb6b9c1c9d0f2a3b6c7d9e8f7" alt="Perfume bottles"></div>
+          <div class="slide"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=0c1b2d3e4f5a6b7c8d9e0a1b2c3d4e5f" alt="Flowers and distillation"></div>
+        </div>
+
+        <div class="controls" aria-hidden="true">
+          <button class="ctrl" id="prev" aria-label="Previous slide">&#10094;</button>
+          <button class="ctrl" id="next" aria-label="Next slide">&#10095;</button>
+        </div>
+      </div>
+
+      <div class="dots" id="dots" role="tablist" aria-label="Slide dots"></div>
+    </div>
+  </section>
+
+  <!-- Innovation & Sustainability -->
+  <section id="innovation" class="section reveal">
+    <div class="container grid-2">
+      <div class="card">
+        <h3 data-i18n="innovation.title">الابتكار والاستدامة</h3>
+        <p data-i18n="innovation.text">نلتزم باستخدام مكونات مستدامة قابلة للتتبع، ونتعاون مع مصانع تُطبّق سياسات تقليل النفايات ومعايير جودة أوروبية لكل دفعة.</p>
+        <ul class="muted" style="margin-top:12px">
+          <li data-i18n="innovation.p1">اختيار مكونات قابلة للتتبع</li>
+          <li data-i18n="innovation.p2">خفض النفايات وسياسات مستدامة</li>
+          <li data-i18n="innovation.p3">اختبارات جودة دقيقة</li>
+        </ul>
+      </div>
+
+      <div>
+        <img src="https://images.unsplash.com/photo-1526318472351-c75fcf070f2d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d" alt="Sustainable botanicals" style="width:100%;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,0.6)">
+      </div>
+    </div>
+  </section>
+
+  <!-- Clients -->
+  <section id="clients" class="section reveal">
+    <div class="container">
+      <h3 data-i18n="clients.title">عملاؤنا وشركاؤنا</h3>
+      <p class="muted" data-i18n="clients.text">نفخر بشراكاتنا مع مصانع وعلامات تجارية في أوروبا، الخليج وشمال إفريقيا لبناء روائح تتجاوز الأجيال.</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section reveal">
+    <div class="container">
+      <h3 data-i18n="contact.title">تواصل معنا</h3>
+      <div class="contact-grid">
+        <div class="card">
+          <p class="muted" data-i18n="contact.lead">هل ترغب في التعاون أو طلب عينات؟ املأ النموذج وسيتواصل معك فريقنا خلال 24 ساعة.</p>
+          <div style="margin-top:12px">
+            <div><strong data-i18n="contact.office.eu">المقر الأوروبي:</strong> إسبانيا</div>
+            <div style="margin-top:6px"><strong data-i18n="contact.office.uae">المكتب الإقليمي:</strong> الإمارات — الشارقة (المنطقة الحرة)</div>
+            <div style="margin-top:6px"><strong>Email:</strong> <a href="mailto:info@etravo.com" style="color:var(--muted)">info@etravo.com</a></div>
+
+            <div style="margin-top:12px" class="socials" aria-label="social links">
+              <a href="https://wa.me/201000000000" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="vertical-align:middle"><path d="M20 14.5c-.3-.2-1.8-1-2-.2-.2.7-.7 1.8-1.5 2.1-.8.3-1.9.4-3.5-.8-1.6-1.2-2.6-2.9-2.9-3.7-.3-.8 0-1.2.6-1.6.6-.4 1.2-.9 1.6-1.4.4-.6.4-1-.2-1.6-.6-.6-1.5-1.6-2.1-2.2-.6-.6-1.3-.9-1.9-.4-0 0-1.1 1.1-1.1 2.6 0 1.6.9 3.5 2.1 5.1 1.2 1.6 3 3 5 3.3 2 .3 3.2-.2 3.6-.5.4-.3.9-1.1 1-1.7.1-.5.1-.9-.2-1.1z" fill="currentColor"></path></svg> واتساب</a>
+              <a href="mailto:info@etravo.com" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="vertical-align:middle"><path d="M2 5v14h20V5H2zm10 7L4 7h16l-8 5z" fill="currentColor"/></svg> بريد</a>
+              <a href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="vertical-align:middle"><path d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM8.5 19H6V9h2.5v10zM7.2 7.6a1.45 1.45 0 1 1 0-2.9 1.45 1.45 0 0 1 0 2.9zM20 19h-2.5v-5c0-1.2-.9-1.4-1.1-1.4-.6 0-1.1.4-1.1 1.4v5H13V9h2.4v1.4c.4-.6 1.3-1.4 2.7-1.4 1.8 0 3.3 1.1 3.3 3.7v6.3z" fill="currentColor"/></svg> لينكدإن</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" aria-labelledby="contactform">
+          <form id="contactForm" action="https://formspree.io/f/your-form-id" method="POST">
+            <input name="name" type="text" placeholder="الاسم" required>
+            <input name="email" type="email" placeholder="البريد الإلكتروني" required>
+            <input name="company" type="text" placeholder="اسم الشركة (اختياري)">
+            <textarea name="message" placeholder="رسالتك / طلب العينات" required></textarea>
+            <div style="display:flex;gap:10px;align-items:center">
+              <button type="submit" class="cta">أرسل</button>
+              <button type="button" onclick="prefillSample()" style="background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 12px;border-radius:10px;color:var(--muted)">أريد عينة</button>
+            </div>
+          </form>
+
+          <div style="margin-top:12px">
+            <!-- Google Map embed by coordinates (Sharjah). Replace coords if needed -->
+            <iframe title="map" src="https://www.google.com/maps?q=25.3463,55.4209&z=13&output=embed" style="width:100%;height:180px;border:0;margin-top:12px;border-radius:10px"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div style="max-width:var(--maxw);margin:0 auto;padding:12px;">
+      <div style="color:var(--muted)">© <span id="yr"></span> Etravo Fragrance — European Essence, Trusted in the Emirates</div>
+    </div>
+  </footer>
+
+  <script>
+    /*********************
+     * Basic setup
+     *********************/
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // create decorative particles
+    (function createParticles(){
+      const container = document.querySelector('.particles');
+      const num = 22;
+      for(let i=0;i<num;i++){
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random()*100 + '%';
+        p.style.top = Math.random()*100 + '%';
+        p.style.opacity = Math.random()*0.8 + 0.2;
+        const dur = (Math.random()*18)+12;
+        p.style.animationDuration = dur+'s';
+        p.style.transform = 'translateY(0) scale('+(Math.random()*0.8+0.5)+')';
+        container.appendChild(p);
+      }
+    })();
+
+    /*********************
+     * Mobile menu (simple)
+     *********************/
+    const burger = document.getElementById('burger');
+    burger && burger.addEventListener('click', ()=>{
+      const menu = document.querySelector('.menu');
+      if(menu.style.display==='flex'){ menu.style.display='none'; burger.setAttribute('aria-expanded','false'); }
+      else { menu.style.display='flex'; menu.style.flexDirection='column'; menu.style.background='rgba(0,0,0,0.5)'; menu.style.padding='12px'; burger.setAttribute('aria-expanded','true'); }
+    });
+
+    // smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const tgt = document.querySelector(a.getAttribute('href'));
+        if(tgt) tgt.scrollIntoView({behavior:'smooth', block:'start'});
+        // hide menu on mobile
+        const menu = document.querySelector('.menu');
+        if(window.innerWidth < 880 && menu) menu.style.display='none';
+      });
+    });
+
+    /*********************
+     * Scroll reveal using IntersectionObserver
+     *********************/
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(ent=>{
+        if(ent.isIntersecting) ent.target.classList.add('in-view');
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    /*********************
+     * Carousel (vanilla)
+     *********************/
+    (function carousel(){
+      const slidesEl = document.getElementById('slides');
+      const slides = slidesEl ? slidesEl.children : [];
+      if(!slides || slides.length===0) return;
+      const next = document.getElementById('next');
+      const prev = document.getElementById('prev');
+      const dotsWrap = document.getElementById('dots');
+      let idx = 0;
+      const total = slides.length;
+
+      function render(){
+        slidesEl.style.transform = 'translateX(-'+(idx*100)+'%)';
+        // dots
+        dotsWrap.innerHTML = '';
+        for(let i=0;i<total;i++){
+          const d = document.createElement('div'); d.className='dot'+(i===idx?' active':''); d.addEventListener('click', ()=>{ idx=i; render(); });
+          dotsWrap.appendChild(d);
+        }
+      }
+
+      next && next.addEventListener('click', ()=>{ idx = (idx+1)%total; render(); });
+      prev && prev.addEventListener('click', ()=>{ idx = (idx-1+total)%total; render(); });
+
+      // autoplay
+      let autoplay = setInterval(()=>{ idx = (idx+1)%total; render(); }, 4200);
+      // pause on hover
+      slidesEl.parentNode.addEventListener('mouseenter', ()=> clearInterval(autoplay));
+      slidesEl.parentNode.addEventListener('mouseleave', ()=> autoplay = setInterval(()=>{ idx = (idx+1)%total; render(); }, 4200));
+
+      render();
+    })();
+
+    /*********************
+     * Contact form UX
+     *********************/
+    const contactForm = document.getElementById('contactForm');
+    if(contactForm){
+      contactForm.addEventListener('submit', function(e){
+        const btn = this.querySelector('button[type="submit"]');
+        btn.textContent = (btn.getAttribute('data-sending') || 'جاري الإرسال...');
+        btn.disabled = true;
+        // We let the form submit normally (Formspree or backend). If you want AJAX, we can change this behavior.
+      });
+    }
+    function prefillSample(){
+      const ta = document.querySelector('textarea[name=message]');
+      if(ta){ ta.value = 'أرغب في طلب عينة من منتجاتكم. الرجاء التواصل لتفاصيل الشحن والمواصفات.'; ta.focus(); }
+    }
+
+    /*********************
+     * Language toggle (Arabic / English)
+     *********************/
+    const texts = {
+      ar: {
+        'nav.home':'الرئيسية','nav.about':'من نحن','nav.services':'خدماتنا','nav.lines':'خطوط الإنتاج','nav.innovation':'الابتكار','nav.contact':'تواصل معنا',
+        'hero.title':'نبتكر جوهر العطور من الفكرة إلى الزجاجة','hero.lead':'في Etravo Fragrance، نمزج بين الحرفية الأوروبية والأصالة العربية لنقدّم زيوتًا عطرية تلهم البراندات والمبدعين حول العالم.','hero.cta':'اكتشف روائحنا','hero.sample':'اطلب عينة',
+        'about.title':'من نحن','about.text':'تأسست Etravo Fragrance لتكون الجسر بين الشرق والغرب في عالم العطور. نحن نعمل على تطوير وتوريد الزيوت العطرية عالية الجودة المستخدمة لدى أفضل العلامات التجارية.',
+        'services.title':'خدماتنا','services.s1.title':'توريد الزيوت العطرية','services.s1.text':'مجموعة واسعة من الزيوت الطبيعية والتركيبية من موردين موثوقين.','services.s2.title':'تصميم وتطوير العطور الخاصة','services.s2.text':'خلق تركيبات مميزة لعلامتك التجارية (Private Label).','services.s3.title':'الاستشارات العطرية','services.s3.text':'دعم فني لعمليات المطابقة والتركيب.',
+        'lines.title':'خطوط الإنتاج','lines.intro':'من العطور الشرقية الدافئة إلى النفحات الغربية الحديثة — مكونات تناسب كل سوق.','lines.l1.title':'العطور الشرقية','lines.l1.text':'Oud & oriental blends.','lines.l2.title':'العطور الغربية','lines.l2.text':'Modern French-inspired notes.','lines.l3.title':'عطور المنزل والبخور','lines.l3.text':'Home & incense scents.',
+        'gallery.title':'معرض الصور',
+        'innovation.title':'الابتكار والاستدامة','innovation.text':'نلتزم بممارسات مستدامة ومصانع تتبع معايير جودة أوروبية.','innovation.p1':'اختيار مكونات قابلة للتتبع','innovation.p2':'خفض النفايات','innovation.p3':'اختبارات جودة',
+        'clients.title':'عملاؤنا وشركاؤنا','clients.text':'نفخر بشراكاتنا مع مصانع وعلامات تجارية في أوروبا والخليج وشمال إفريقيا.',
+        'contact.title':'تواصل معنا','contact.lead':'هل ترغب في التعاون أو طلب عينات؟ املأ النموذج وسيتواصل معك فريقنا خلال 24 ساعة.','contact.office.eu':'المقر الأوروبي:','contact.office.uae':'المكتب الإقليمي:'
+      },
+      en: {
+        'nav.home':'Home','nav.about':'About','nav.services':'Services','nav.lines':'Fragrance Lines','nav.innovation':'Innovation','nav.contact':'Contact',
+        'hero.title':'Crafting the Essence of Fragrance — From Idea to Bottle','hero.lead':'At Etravo Fragrance we blend European craftsmanship with Arab heritage to deliver premium fragrance oils that inspire brands and creators worldwide.','hero.cta':'Discover Our Scents','hero.sample':'Request Sample',
+        'about.title':'About Us','about.text':'Etravo Fragrance bridges East and West in perfumery; developing and supplying high-quality fragrance oils used by leading brands.',
+        'services.title':'Our Services','services.s1.title':'Raw Material Supply','services.s1.text':'A wide selection of natural and synthetic fragrance oils from trusted suppliers.','services.s2.title':'Private Label Development','services.s2.text':'Create unique formulations that reflect your brand identity.','services.s3.title':'Olfactory Consulting','services.s3.text':'Technical support for matching and development.',
+        'lines.title':'Fragrance Lines','lines.intro':'From warm oriental oils to modern western notes — blends for every market.','lines.l1.title':'Oriental & Oud','lines.l1.text':'Rich oud-based compositions.','lines.l2.title':'Western Notes','lines.l2.text':'Modern, french-inspired accords.','lines.l3.title':'Home & Incense','lines.l3.text':'Candles, home sprays and incense blends.',
+        'gallery.title':'Gallery',
+        'innovation.title':'Innovation & Sustainability','innovation.text':'We use traceable ingredients and partner with factories focused on waste reduction and quality testing.','innovation.p1':'Traceable ingredients','innovation.p2':'Waste reduction','innovation.p3':'Quality testing',
+        'clients.title':'Our Clients & Partners','clients.text':'We are proud to partner with manufacturers and brands across Europe, the Gulf and North Africa.',
+        'contact.title':'Contact Us','contact.lead':'Interested in collaboration or samples? Fill the form and our team will contact you within 24 hours.','contact.office.eu':'European Hub:','contact.office.uae':'Regional Office:'
+      }
+    };
+
+    let current = 'ar';
+    const toggle = document.getElementById('langToggle');
+    function applyLang(lang){
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const key = el.getAttribute('data-i18n');
+        el.textContent = texts[lang][key] || texts['ar'][key] || el.textContent;
+      });
+      // direction
+      document.documentElement.lang = (lang==='ar' ? 'ar' : 'en');
+      document.documentElement.dir = (lang==='ar' ? 'rtl' : 'ltr');
+      // toggle button label
+      toggle.textContent = (lang==='ar' ? 'EN' : 'عربي');
+      current = lang;
+    }
+    toggle.addEventListener('click', ()=> applyLang(current==='ar' ? 'en' : 'ar'));
+    // init
+    applyLang('ar');
+
+    // accessibility: make burger keyboard-accessible
+    burger && burger.addEventListener('keydown', e => { if(e.key==='Enter' || e.key===' ') burger.click(); });
+
+    // ensure slides accessible via keyboard left/right
+    document.addEventListener('keydown', e => {
+      if(e.key === 'ArrowRight'){ document.getElementById('next')?.click(); }
+      if(e.key === 'ArrowLeft'){ document.getElementById('prev')?.click(); }
+    });
+  </script>
+</body>
+</html>
